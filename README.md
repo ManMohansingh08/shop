@@ -1,65 +1,83 @@
-# My Shop: a beginner e-commerce project
+# My Shop 🛒
 
-React (frontend) + Java Spring Boot (backend) + MySQL (database).
-Features: product list, cart, place an order.
+This is my first full stack project. It is a small online shop where you can see products, add them to a cart and place an order.
 
-## Install first
-- JDK 17 or newer
-- Maven (or open `backend` in IntelliJ IDEA, which includes it)
-- Node.js 22 or newer
-- MySQL 8 or newer
+## What I used
+- **React** for the website (frontend)
+- **Java Spring Boot** for the API (backend)
+- **MySQL** for saving the data (database)
 
-## Run it
+## What it can do
+- Show a list of products
+- Add and remove items in the cart
+- Place an order with name and address
+- Save the order in the database
 
-**1. Database** (from the `shop` folder)
+## How it works
+React asks the backend for data, and the backend gets it from MySQL.
 
-    mysql -u root -p -e "source database/schema.sql"
+    React (5173)  ->  Spring Boot (8080)  ->  MySQL (3306)
 
-Or open `database/schema.sql` in MySQL Workbench and run all of it.
+I made 2 APIs:
 
-**2. Backend**
+| API | What it does |
+|---|---|
+| GET /api/products | gives all the products |
+| POST /api/orders | saves a new order |
 
-Open `backend/src/main/resources/application.properties` and set your MySQL password:
+The total price is calculated on the server, so nobody can change the price from the browser.
 
-    spring.datasource.password=${DB_PASSWORD:your_password}
+## How to run it on your computer
 
-Then:
+**What you need to install:** JDK 17 or newer, IntelliJ IDEA, Node.js, MySQL and MySQL Workbench.
 
-    cd backend
-    mvn spring-boot:run
+**Step 1: Database**
+1. Open MySQL Workbench.
+2. Open the file `database/schema.sql`.
+3. Click the lightning button to run it.
 
-Check: http://localhost:8080/api/products should show a list of products.
+**Step 2: Backend**
+1. Open the `backend` folder in IntelliJ.
+2. Open `src/main/resources/application.properties`.
+3. Change `root` to your MySQL password:
 
-**3. Frontend** (in a second terminal)
+       spring.datasource.password=${DB_PASSWORD:your_password}
+
+4. Run `ShopApplication.java`.
+5. Open http://localhost:8080/api/products. If you see the products, it works.
+
+**Step 3: Frontend**
+Open a new terminal and run:
 
     cd frontend
     npm install
     npm run dev
 
-Open http://localhost:5173
+Then open http://localhost:5173
 
-## How it works
+## Folders
 
-    React (5173)  -->  Spring Boot (8080)  -->  MySQL (3306)
+    shop
+    |-- backend    (Java code)
+    |-- frontend   (React code)
+    |-- database   (SQL file)
 
-| Request | What it does |
-|---|---|
-| GET /api/products | list all products |
-| POST /api/orders  | save an order; the server calculates the total |
+## Problems I faced
+- **'vite' is not recognized**: I forgot to run `npm install`
+- **Access denied for user 'root'**: the password in `application.properties` was wrong
+- **Could not load products**: the backend was not running
+- **Port 8080 already in use**: another program was using that port
 
-## Files to read, in this order
-1. `database/schema.sql`: the 3 tables
-2. `backend/.../Product.java`: one table as a Java class
-3. `backend/.../ShopController.java`: the two API endpoints
-4. `frontend/src/App.jsx`: the whole screen
+## What I learned
+- How a frontend talks to a backend using `fetch`
+- How to make GET and POST APIs in Spring Boot
+- How to save data in MySQL using JPA
+- How to use Git and GitHub
 
-## Common errors
-- **Access denied for user 'root'**: wrong password in application.properties
-- **Unknown database 'shopdb'**: step 1 was not run
-- **Could not load products**: the backend is not running
-- **Port 8080 already in use**: close the other program, or change `server.port` and the proxy in `vite.config.js`
+## What I want to add next
+- Login
+- Search for products
+- Stock count
+- Admin page to add products
 
-## Ideas to add next
-Product search, stock count, login, an admin page to add products.
-
-This project has no login or payment, so use it for learning only.
+Note: this project has no login or real payment, so it is only for learning.
